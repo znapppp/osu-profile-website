@@ -23,6 +23,8 @@
  * @property {string} area
  * @property {string} driverName
  * @property {string} [driverDownloadUrl]
+ * @property {string} [firmware]
+ * @property {string} [firmwareUrl]
  * @property {string} [previewImage]
  * @property {string} [previewAlt]
  */

@@ -59,6 +59,15 @@ test('the tablet driver name links to its download page', async ({ page }) => {
     await expect(driver).toHaveAttribute('target', '_blank');
 });
 
+test('the tablet firmware links to the flasher page', async ({ page }) => {
+    await page.goto('/');
+    const tablet = page.locator('#hardware').getByRole('article').filter({ hasText: 'Fixture Tablet T1' });
+    await expect(tablet.getByText('Firmware', { exact: true })).toBeVisible();
+    const firmware = tablet.getByRole('link', { name: /700\s+Hz \(position only\)/ });
+    await expect(firmware).toHaveAttribute('href', 'https://firmware.example/fixture');
+    await expect(firmware).toHaveAttribute('target', '_blank');
+});
+
 test.describe('equal spec cells', () => {
     test('the monitor and audio boxes and every cell line up', async ({ page, isMobile }) => {
         test.skip(isMobile, 'side by side only on desktop');

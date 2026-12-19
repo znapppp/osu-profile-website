@@ -22,6 +22,8 @@ export const SITE_CONFIG = {
         area: "50 mm x 30 mm",
         driverName: "Fixture Driver v1",
         driverDownloadUrl: "https://drivers.example/fixture",
+        firmware: "700 Hz (position only)",
+        firmwareUrl: "https://firmware.example/fixture",
         previewImage: "picture/tablet/tablet-area.png",
         previewAlt: "Fixture tablet area screenshot"
     },

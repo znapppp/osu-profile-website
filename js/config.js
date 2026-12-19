@@ -23,9 +23,11 @@ export const SITE_CONFIG = {
     // Tablet Configuration
     tablet: {
         device: "Wacom CTL-472",
-        area: "43 mm x 28.5 mm",
+        area: "49 mm x 32.5 mm",
         driverName: "OpenTabletDriver v0.6.7",
         driverDownloadUrl: "https://github.com/OpenTabletDriver/OpenTabletDriver/releases",
+        firmware: "700 Hz (position only)",
+        firmwareUrl: "https://xstarry.dev/firmware",
         previewImage: "picture/tablet/tablet-area.png",
         previewAlt: "Wacom CTL-472 Tablet Settings"
     },

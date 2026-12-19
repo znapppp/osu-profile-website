@@ -55,19 +55,24 @@ function linkSpecValue(id, url) {
 }
 
 /**
+ * @typedef {{ suffix: string, value: string | undefined, numeric: boolean, url?: string }} GearField
+ */
+
+/**
  * Gear spec sheet: tablet, keyboard, monitor, audio.
  * @param {import('../types.js').SiteConfig} config
  */
 export function renderGear(config) {
+    /** @type {{ prefix: string, data: import('../types.js').TabletConfig | import('../types.js').KeyboardConfig | import('../types.js').MonitorConfig | import('../types.js').AudioConfig | undefined, fields: GearField[] }[]} */
     const gear = [
         {
             prefix: 'tablet',
             data: config.tablet,
             fields: [
                 { suffix: 'area', value: config.tablet?.area, numeric: false },
-                { suffix: 'driver', value: config.tablet?.driverName, numeric: false },
+                { suffix: 'driver', value: config.tablet?.driverName, numeric: false, url: config.tablet?.driverDownloadUrl },
+                { suffix: 'firmware', value: config.tablet?.firmware, numeric: true, url: config.tablet?.firmwareUrl },
             ],
-            driverUrl: config.tablet?.driverDownloadUrl,
         },
         {
             prefix: 'keyboard',
@@ -77,7 +82,6 @@ export function renderGear(config) {
                 { suffix: 'rapid', value: config.keyboard?.rapidTrigger, numeric: true },
                 { suffix: 'keybind', value: config.keyboard?.keybind, numeric: false },
             ],
-            driverUrl: undefined,
         },
         {
             prefix: 'monitor',
@@ -86,7 +90,6 @@ export function renderGear(config) {
                 { suffix: 'refresh', value: config.monitor?.refreshRate, numeric: true },
                 { suffix: 'resolution', value: config.monitor?.resolution, numeric: false },
             ],
-            driverUrl: undefined,
         },
         {
             prefix: 'audio',
@@ -95,18 +98,17 @@ export function renderGear(config) {
                 { suffix: 'conn', value: config.audio?.connector, numeric: false },
                 { suffix: 'type', value: config.audio?.type, numeric: false },
             ],
-            driverUrl: undefined,
         },
     ];
 
-    gear.forEach(({ prefix, data, fields, driverUrl }) => {
+    gear.forEach(({ prefix, data, fields }) => {
         if (!data) return;
         const device = document.getElementById(`${prefix}-device`);
         if (device && data.device) device.textContent = data.device;
-        fields.forEach(({ suffix, value, numeric }) => setSpecValue(`${prefix}-${suffix}`, value, numeric));
-        if (driverUrl) {
-            linkSpecValue(`${prefix}-driver`, driverUrl);
-        }
+        fields.forEach(({ suffix, value, numeric, url }) => {
+            setSpecValue(`${prefix}-${suffix}`, value, numeric);
+            if (url) linkSpecValue(`${prefix}-${suffix}`, url);
+        });
 
         const img = document.getElementById(`${prefix}-img`);
         if (img instanceof HTMLImageElement) {
