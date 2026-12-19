@@ -9,7 +9,7 @@ export const SITE_CONFIG = {
     // Profile & Social Reference
     profile: {
         username: "Znap-",
-        lastUpdate: "6 October 2026",
+        lastUpdate: "19 December 2026",
         avatarUrl: "https://a.ppy.sh/22919575",
         avatarFallback: "avatar.jpg",
         socials: {
