@@ -61,38 +61,31 @@ export const SITE_CONFIG = {
         driveFolderUrl: "https://drive.google.com/drive/folders/1NQAOlXTy9oibloNPvzCS4ZRdHu3fjedv?usp=drive_link",
         items: [
             {
-                name: "Aristia Instafade (Znap- edit)",
+                name: "nm Znap- edit",
                 current: true,
-                note: "I'm way more comfortable playing with the Instafade skin :)",
-                details: [
-                    { label: "Base", value: "Aristia" },
-                    { label: "Hitcircles", value: "Instafade" }
-                ],
-                downloadUrl: "https://drive.google.com/file/d/1-DTP5cWTEy_noE6c7cjR-I49CyluwW4D/view?usp=drive_link",
+                downloadUrl: "https://drive.google.com/file/d/1AYTPQPESxLWmqlJs0FZnAdfOQgP8gUKn/view?usp=drive_link",
                 slides: [
-                    { src: "picture/skin/aristia/gameplay.webp", label: "Gameplay", alt: "Aristia Instafade Gameplay" },
-                    { src: "picture/skin/aristia/songselect.webp", label: "Song Select", alt: "Aristia Song Select UI" },
-                    { src: "picture/skin/aristia/result.webp", label: "Results UI", alt: "Aristia Results UI" }
+                    { src: "picture/skin/nm-znap-ver2/gameplay.webp", label: "Gameplay", alt: "nm Znap- edit Gameplay" },
+                    { src: "picture/skin/nm-znap-ver2/songselect.webp", label: "Song Select", alt: "nm Znap- edit Song Select" },
+                    { src: "picture/skin/nm-znap-ver2/result.webp", label: "Results UI", alt: "nm Znap- edit Results UI" }
                 ]
             },
             {
-                name: "Milkteaism Hydro DT BETA (Znap- edit)",
-                badgeText: "High AR",
-                downloadUrl: "https://drive.google.com/file/d/1mhUefUPC8CJZUHipbji5iUXXV1HgmZck/view?usp=drive_link",
+                name: "Rafis but Znap-",
+                downloadUrl: "https://drive.google.com/file/d/1h10L-AEE1tHME-Ii9R3duRUAiO4P9QoY/view?usp=drive_link",
                 slides: [
-                    { src: "picture/skin/DT/gameplay.webp", label: "Gameplay", alt: "Milkteaism Hydro DT Gameplay" },
-                    { src: "picture/skin/DT/songselect.webp", label: "Song Select", alt: "Milkteaism Hydro DT Song Select" },
-                    { src: "picture/skin/DT/result.webp", label: "Results UI", alt: "Milkteaism Hydro DT Results UI" }
+                    { src: "picture/skin/rafis-but-znap/gameplay.webp", label: "Gameplay", alt: "Rafis but Znap- Gameplay" },
+                    { src: "picture/skin/rafis-but-znap/songselect.webp", label: "Song Select", alt: "Rafis but Znap- Song Select" },
+                    { src: "picture/skin/rafis-but-znap/result.webp", label: "Results UI", alt: "Rafis but Znap- Results UI" }
                 ]
             },
             {
-                name: "dddx15dt (Znap- edit)",
-                badgeText: "DT",
-                downloadUrl: "https://drive.google.com/file/d/1HR_FhGM8iDg_X84VBrq-3cw7ERQHQcPs/view?usp=drive_link",
+                name: "ericambing (Znap- edit)",
+                downloadUrl: "https://drive.google.com/file/d/14sdmfnSH2_WS4yi75EOVyqTNTFFRothU/view?usp=drive_link",
                 slides: [
-                    { src: "picture/skin/dddx15dt/gameplay.webp", label: "Gameplay", alt: "dddx15dt Gameplay" },
-                    { src: "picture/skin/dddx15dt/songselect.webp", label: "Song Select", alt: "dddx15dt Song Select" },
-                    { src: "picture/skin/dddx15dt/result.webp", label: "Results UI", alt: "dddx15dt Results UI" }
+                    { src: "picture/skin/ericambing2/gameplay.webp", label: "Gameplay", alt: "ericambing (Znap- edit) Gameplay" },
+                    { src: "picture/skin/ericambing2/songselect.webp", label: "Song Select", alt: "ericambing (Znap- edit) Song Select" },
+                    { src: "picture/skin/ericambing2/result.webp", label: "Results UI", alt: "ericambing (Znap- edit) Results UI" }
                 ]
             }
         ]
