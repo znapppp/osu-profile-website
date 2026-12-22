@@ -5,7 +5,7 @@ import { renderGear } from './render/gear.js';
 import { renderSkins } from './render/skins.js';
 import { renderOverlays } from './render/overlays.js';
 import { initFeaturedSkin, initSkinSliders } from './ui/slider.js';
-import { initScrollReveal, initNavScroll, initMobileMenu } from './ui/navigation.js';
+import { initScrollReveal, initNavScroll, initMobileMenu, initHashLanding } from './ui/navigation.js';
 import { initLightbox } from './ui/lightbox.js';
 import { initScrollEffects } from './ui/motion.js';
 
@@ -23,6 +23,7 @@ function initApp() {
         initMobileMenu,
         initLightbox,
         initScrollEffects,
+        initHashLanding,
     ];
 
     steps.forEach((step) => {

@@ -55,12 +55,12 @@ test('the other skins appear as cards in config order, without placeholders', as
 test('every skin has a visible download link without hovering', async ({ page }) => {
     await page.goto('/');
     const expected = {
-        'Alpha Skin': 'https://drive.example/alpha',
-        'Bravo Skin (Test edit)': 'https://drive.example/bravo',
-        'Charlie Skin': 'https://drive.example/charlie',
+        'Download Alpha Skin': 'https://drive.example/alpha',
+        'Download skin: Bravo Skin (Test edit)': 'https://drive.example/bravo',
+        'Download Charlie Skin': 'https://drive.example/charlie',
     };
     for (const [name, href] of Object.entries(expected)) {
-        const link = page.getByRole('link', { name: `Download ${name}` });
+        const link = page.getByRole('link', { name });
         await link.scrollIntoViewIfNeeded();
         await expect(link).toBeVisible();
         await expect(link).toHaveCSS('opacity', '1');
@@ -112,7 +112,7 @@ test.describe('whole screenshots', () => {
 test.describe('button corners', () => {
     test('download and archive links have softly rounded corners', async ({ page }) => {
         await page.goto('/');
-        await expect(page.getByRole('link', { name: /^Download Bravo Skin/ })).toHaveCSS('border-radius', '6px');
+        await expect(page.getByRole('link', { name: /^Download skin: Bravo Skin/ })).toHaveCSS('border-radius', '6px');
         await expect(page.getByRole('link', { name: /older skins archive/i })).toHaveCSS('border-radius', '6px');
     });
 });
@@ -140,7 +140,7 @@ test('on desktop the whole featured skin, download included, fits in one screen 
     });
     const featured = featuredSkin(page);
     await expect(featured).toHaveCSS('opacity', '1');
-    const download = await featured.getByRole('link', { name: 'Download Bravo Skin (Test edit)' }).boundingBox();
+    const download = await featured.getByRole('link', { name: 'Download skin: Bravo Skin (Test edit)' }).boundingBox();
     const image = await featured.getByRole('img', { name: 'Bravo gameplay' }).boundingBox();
     const viewport = page.viewportSize();
 
@@ -162,9 +162,12 @@ test.describe('skin text with markup characters', () => {
     test('names, notes, details and tags are shown exactly as written', async ({ page }) => {
         await page.goto('/');
         const skins = page.locator('#skins');
-        for (const name of ['Bravo <b>x</b> "Edit"', 'Charlie <b>x</b> "Edit"']) {
+        for (const [name, download] of [
+            ['Bravo <b>x</b> "Edit"', 'Download skin: Bravo <b>x</b> "Edit"'],
+            ['Charlie <b>x</b> "Edit"', 'Download Charlie <b>x</b> "Edit"'],
+        ]) {
             await expect(skins.getByRole('heading', { name, exact: true })).toBeVisible();
-            await expect(skins.getByRole('link', { name: `Download ${name}`, exact: true })).toBeVisible();
+            await expect(skins.getByRole('link', { name: download, exact: true })).toBeVisible();
         }
         for (const text of ['a <i>b</i> & c', '<u>Base</u>', '<em>AR</em>']) {
             await expect(skins.getByText(text, { exact: true })).toBeVisible();

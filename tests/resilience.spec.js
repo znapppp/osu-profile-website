@@ -25,7 +25,7 @@ test.describe('URL sanitization against unsafe schemes', () => {
         await expect(page.locator('#dock-tiktok')).toHaveAttribute('href', '#');
         await expect(page.locator('#tablet-driver a')).toHaveCount(0);
         await expect(page.locator('#skins-drive-link')).toBeHidden();
-        await expect(page.getByRole('link', { name: 'Download Bravo Skin (Test edit)' })).toHaveAttribute('href', '#');
+        await expect(page.getByRole('link', { name: 'Download skin: Bravo Skin (Test edit)' })).toHaveAttribute('href', '#');
         await expect(page.getByRole('link', { name: /Download overlay/i })).toHaveCount(0);
         await expect(page.locator('#overlays').getByText('Forked from:')).toHaveCount(0);
 
@@ -58,7 +58,7 @@ test.describe('skin slide edge cases', () => {
         const featured = page.locator('#skins-featured article');
         await expect(featured).toContainText('No screenshot available');
         await expect(featured.locator('[data-featured-slide]')).toHaveCount(0);
-        await expect(featured.getByRole('link', { name: 'Download Bravo Skin (Test edit)' })).toBeVisible();
+        await expect(featured.getByRole('link', { name: 'Download skin: Bravo Skin (Test edit)' })).toBeVisible();
 
         const alphaCard = page.locator('#skins-grid article').filter({ hasText: 'Alpha Skin' });
         await expect(alphaCard).toContainText('No screenshot available');

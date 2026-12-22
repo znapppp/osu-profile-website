@@ -53,7 +53,7 @@ function renderOverlay(item, index) {
                 <div class="flex flex-col gap-3">
                     <div class="flex flex-wrap items-center gap-3">
                         ${safeDownloadUrl ? `
-                        <a href="${escapeHtml(safeDownloadUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Download overlay ${name} (.zip)" class="btn-primary">
+                        <a href="${escapeHtml(safeDownloadUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Download Overlay (.zip): ${name}" class="btn-primary">
                             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
                             <span>Download Overlay (.zip)</span>
                         </a>` : ''}
