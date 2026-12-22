@@ -119,8 +119,16 @@ function renderSkinCard(skin, index) {
                 ` : `
                 <div class="w-full aspect-video bg-black flex items-center justify-center text-muted font-mono text-sm">No screenshot available</div>
                 `}
+            </div>
+        </div>
+        <div class="skin-card-body flex flex-col flex-1 gap-5 p-4 md:p-5">
+            <div class="flex items-start justify-between gap-3">
+                <h3 id="skin-card-name-${index}" class="font-display font-bold text-xl md:text-2xl leading-snug text-primary">${name}</h3>
+                ${skin.badgeText ? `<span class="tag shrink-0 border border-outline text-on-surface">${escapeHtml(skin.badgeText)}</span>` : ''}
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mt-auto">
                 ${slides.length > 1 ? `
-                <div class="absolute left-3 bottom-3 flex items-center rounded-md bg-obsidian-deep/85">
+                <div class="flex items-center -ml-3 sm:-ml-2">
                     <button type="button" data-slide-step="-1" aria-label="Previous screenshot of ${name}" class="w-11 h-11 sm:w-9 sm:h-9 grid place-items-center rounded-md text-primary hover:bg-white/10 transition-colors cursor-pointer">
                         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_left</span>
                     </button>
@@ -129,13 +137,7 @@ function renderSkinCard(skin, index) {
                     <button type="button" data-slide-step="1" aria-label="Next screenshot of ${name}" class="w-11 h-11 sm:w-9 sm:h-9 grid place-items-center rounded-md text-primary hover:bg-white/10 transition-colors cursor-pointer">
                         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chevron_right</span>
                     </button>
-                </div>` : ''}
-            </div>
-        </div>
-        <div class="skin-card-body flex flex-col flex-1 gap-5 p-4 md:p-5">
-            <h3 id="skin-card-name-${index}" class="font-display font-bold text-xl md:text-2xl leading-snug text-primary">${name}</h3>
-            <div class="flex items-center justify-between gap-3 mt-auto">
-                ${skin.badgeText ? `<span class="tag border border-outline text-on-surface">${escapeHtml(skin.badgeText)}</span>` : '<span></span>'}
+                </div>` : '<span></span>'}
                 <a href="${escapeHtml(downloadUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Download ${name}" class="btn-secondary">
                     <span>Download</span>
                     <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>

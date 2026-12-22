@@ -26,17 +26,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet"/>
 <!-- Icon font subset: add new icon names here (alphabetical) or they will not render -->
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_outward,chevron_left,chevron_right,close,download,menu,smart_display,zoom_in&display=block" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_outward,chevron_left,chevron_right,close,download,menu,play_arrow,smart_display,zoom_in&display=block" rel="stylesheet"/>
 <link rel="stylesheet" href="css/output.css"/>
 </head>
 <body class="bg-background font-sans text-on-surface antialiased relative overflow-x-hidden">
 
 
 <header id="site-header" class="site-header fixed top-0 w-full z-50">
-    <div class="h-16 max-w-[1536px] mx-auto px-5 sm:px-6 md:px-margin-safe flex items-center justify-between">
+    <div class="h-16 max-w-[1536px] mx-auto px-6 md:px-margin-safe flex items-center justify-between">
         <div class="flex items-center gap-3 sm:gap-4 md:gap-8">
             <div class="flex items-center gap-1.5 sm:gap-3">
-                <a id="osu-profile-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Znap- osu! Profile" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] -ml-1.5 sm:ml-0 sm:min-w-0 sm:min-h-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <a id="osu-profile-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Znap- osu! Profile" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] -ml-1 sm:ml-0 sm:min-w-0 sm:min-h-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                     <img id="header-avatar" alt="Profile avatar" width="36" height="36" class="w-9 h-9 object-cover object-center aspect-square border border-hairline transition-colors duration-300 hover:border-primary"/>
                 </a>
                 <span id="header-username" class="font-display text-base sm:text-lg md:text-[20px] tracking-tighter text-primary"></span>
@@ -58,7 +58,7 @@
     </div>
 
     <!-- Mobile Dropdown Navigation Menu -->
-    <nav id="mobile-menu" class="sm:hidden hidden flex-col px-5 pt-2 pb-5 border-t border-hairline bg-background transition-all duration-300" aria-label="Mobile Navigation">
+    <nav id="mobile-menu" class="sm:hidden hidden flex-col px-6 pt-2 pb-5 border-t border-hairline bg-background transition-all duration-300" aria-label="Mobile Navigation">
         <div class="flex flex-col gap-1">
             <a aria-current="location" class="nav-mobile-link flex items-center justify-between min-h-[44px] py-3 px-3 text-sm font-medium text-primary bg-surface-container hover:text-primary transition-colors" data-path="overview" href="#">
                 <span>Home</span>
@@ -115,7 +115,7 @@
                     -->
 
                     <!-- Top-Right Cluster (FlyingTuna Signature Corner) -->
-                    <div data-cluster data-dx="1" data-dy="-1" data-depth="1" style="--dx:1;--dy:-1" class="hero-cluster absolute -top-3 -right-3 sm:top-0 sm:right-0 w-56 h-56 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px] lg:w-[540px] lg:h-[540px]">
+                    <div data-cluster data-dx="1" data-dy="-1" data-depth="1" style="--dx:1;--dy:-1" class="hero-cluster absolute -top-3 -right-3 sm:top-0 sm:right-0 hero-cluster--corner">
                         <!-- Static Depth Crosses -->
                         <svg class="absolute inset-0 w-full h-full" viewBox="0 0 420 420" fill="none">
                             <g opacity="0.06">
@@ -153,7 +153,7 @@
                     </div>
 
                     <!-- Top-Left Cluster -->
-                    <div data-cluster data-dx="-1" data-dy="-1" data-depth="1.3" style="--dx:-1;--dy:-1" class="hero-cluster absolute -top-3 -left-3 sm:top-0 sm:left-0 w-56 h-56 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px] lg:w-[540px] lg:h-[540px]">
+                    <div data-cluster data-dx="-1" data-dy="-1" data-depth="1.3" style="--dx:-1;--dy:-1" class="hero-cluster absolute -top-3 -left-3 sm:top-0 sm:left-0 hero-cluster--corner">
                         <!-- Static Depth Crosses -->
                         <svg class="absolute inset-0 w-full h-full" viewBox="0 0 420 420" fill="none">
                             <g opacity="0.09">
@@ -188,7 +188,7 @@
                     </div>
 
                     <!-- Bottom-Left Cluster -->
-                    <div data-cluster data-dx="-1" data-dy="1" data-depth="0.8" style="--dx:-1;--dy:1" class="hero-cluster absolute -bottom-3 -left-3 sm:bottom-0 sm:left-0 w-56 h-56 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px] lg:w-[540px] lg:h-[540px]">
+                    <div data-cluster data-dx="-1" data-dy="1" data-depth="0.8" style="--dx:-1;--dy:1" class="hero-cluster absolute -bottom-3 -left-3 sm:bottom-0 sm:left-0 hero-cluster--corner">
                         <!-- Static Depth Crosses -->
                         <svg class="absolute inset-0 w-full h-full" viewBox="0 0 420 420" fill="none">
                             <g opacity="0.06">
@@ -226,7 +226,7 @@
                     </div>
 
                     <!-- Bottom-Right Cluster -->
-                    <div data-cluster data-dx="1" data-dy="1" data-depth="1.15" style="--dx:1;--dy:1" class="hero-cluster absolute -bottom-3 -right-3 sm:bottom-0 sm:right-0 w-56 h-56 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px] lg:w-[540px] lg:h-[540px]">
+                    <div data-cluster data-dx="1" data-dy="1" data-depth="1.15" style="--dx:1;--dy:1" class="hero-cluster absolute -bottom-3 -right-3 sm:bottom-0 sm:right-0 hero-cluster--corner">
                         <!-- Static Depth Crosses -->
                         <svg class="absolute inset-0 w-full h-full" viewBox="0 0 420 420" fill="none">
                             <g opacity="0.06">
@@ -512,7 +512,7 @@
             <div class="flex flex-col gap-1 items-center md:items-start">
                 <div id="footer-last-update" class="text-sm text-muted text-center md:text-left"></div>
             </div>
-            <nav class="flex flex-wrap justify-center md:justify-end items-center gap-2 sm:gap-4 md:gap-6" aria-label="Footer Social Navigation">
+            <nav class="flex flex-wrap justify-center md:justify-end md:-mr-3 items-center gap-2 sm:gap-4 md:gap-6" aria-label="Footer Social Navigation">
                 <button type="button" id="footer-discord" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-3 text-sm text-on-surface-variant hover:text-primary transition-colors cursor-pointer bg-transparent border-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" title="Copy Discord ID" aria-label="Copy Discord username">Discord</button>
                 <a id="footer-x" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-3 rounded-md text-sm text-on-surface-variant hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="#" target="_blank" rel="noopener noreferrer" aria-label="Visit X (Twitter) profile">X</a>
                 <a id="footer-tiktok" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-3 rounded-md text-sm text-on-surface-variant hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="#" target="_blank" rel="noopener noreferrer" aria-label="Visit TikTok profile">TikTok</a>
@@ -543,12 +543,12 @@
             </div>
             
             <!-- Image Viewport -->
-            <div class="relative w-full max-h-[80vh] flex items-center justify-center overflow-hidden border border-hairline bg-surface-container-lowest">
-                <img id="lightbox-img" class="max-w-full max-h-[80vh] w-auto h-auto object-contain select-none" src="" alt="" />
+            <div id="lightbox-viewport" class="lightbox-viewport relative w-full max-h-[80vh] flex overflow-hidden border border-hairline bg-surface-container-lowest">
+                <img id="lightbox-img" class="m-auto max-w-full max-h-[80vh] w-auto h-auto object-contain select-none" src="" alt="" />
             </div>
 
             <!-- Helper caption -->
-            <span class="text-xs text-on-surface-variant select-none"><span class="hidden sm:inline">Press <kbd class="px-1.5 py-0.5 bg-surface-container border border-hairline font-mono text-xs text-primary">ESC</kbd> or click outside to close</span><span class="sm:hidden">Tap outside to close</span></span>
+            <span class="text-xs text-on-surface-variant select-none"><span class="hidden sm:inline">Press <kbd class="px-1.5 py-0.5 bg-surface-container border border-hairline font-mono text-xs text-primary">ESC</kbd> or click outside to close</span><span class="sm:hidden"><span data-pan-hint hidden>Swipe to see the rest · </span><span>Tap outside to close</span></span></span>
         </div>
     </dialog>
 
