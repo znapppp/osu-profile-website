@@ -69,14 +69,16 @@ export function renderProfile(profile) {
 
     if (sc.discordTag) {
         const discordTag = sc.discordTag;
+        // navigator.clipboard is missing outside HTTPS; async turns that error into a rejection the callers handle
+        const copyTag = async () => navigator.clipboard.writeText(discordTag);
         const dockDiscord = document.getElementById('dock-discord');
         if (dockDiscord) {
             dockDiscord.addEventListener('click', (e) => {
                 e.preventDefault();
-                navigator.clipboard.writeText(discordTag).then(() => {
+                copyTag().then(() => {
                     showToast(`Copied Discord ID: ${discordTag}`);
                 }).catch(() => {
-                    showToast('Unable to copy Discord ID');
+                    showToast(`Unable to copy Discord ID: ${discordTag}`);
                 });
             });
         }
@@ -88,14 +90,14 @@ export function renderProfile(profile) {
             let resetTimer;
             footerDiscord.addEventListener('click', (e) => {
                 e.preventDefault();
-                navigator.clipboard.writeText(discordTag).then(() => {
+                copyTag().then(() => {
                     footerDiscord.textContent = 'Copied!';
                     clearTimeout(resetTimer);
                     resetTimer = setTimeout(() => {
                         footerDiscord.textContent = originalText;
                     }, 2000);
                 }).catch(() => {
-                    showToast('Unable to copy Discord ID');
+                    showToast(`Unable to copy Discord ID: ${discordTag}`);
                 });
             });
         }

@@ -88,7 +88,7 @@ test.describe('nothing runs off the screen on short windows', () => {
 
                 const heading = page.getByRole('heading', { level: 2, name: 'Skins' });
                 const header = page.locator('#site-header');
-                const download = page.getByRole('link', { name: 'Download Bravo Skin (Test edit)' });
+                const download = page.getByRole('link', { name: 'Download skin: Bravo Skin (Test edit)' });
                 await expect(page.locator('#skins-featured article')).toHaveCSS('opacity', '1');
                 // Sections can sit on a fraction of a pixel, so "at the top" means within a pixel
                 await expect.poll(async () => Math.abs((await page.locator('#skins').boundingBox())?.y ?? 999)).toBeLessThan(1);

@@ -55,6 +55,18 @@ export function initMobileMenu() {
         link.addEventListener('click', () => toggleMenu(true));
     });
 
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || menuEl.classList.contains('hidden')) return;
+        toggleMenu(true);
+        btnEl.focus();
+    });
+
+    // Close when pressing anywhere outside the menu; the toggle button handles its own click
+    document.addEventListener('pointerdown', (e) => {
+        if (menuEl.classList.contains('hidden') || !(e.target instanceof Node)) return;
+        if (!menuEl.contains(e.target) && !btnEl.contains(e.target)) toggleMenu(true);
+    });
+
     // Close on resize to desktop
     window.addEventListener('resize', () => {
         if (window.innerWidth >= 640 && !menuEl.classList.contains('hidden')) {
@@ -63,11 +75,51 @@ export function initMobileMenu() {
     }, { passive: true });
 }
 
+// A page opened from a #section link jumps there at once, and lines up again as web fonts land and move the section,
+// until the page has loaded or the visitor takes over. Smooth scrolling starts only after that: a smooth scroll still
+// running while the layout changes keeps heading for the old position and ends up past the heading.
+export function initHashLanding() {
+    const enableSmoothScroll = () => document.documentElement.classList.add('scroll-smooth');
+
+    const target = document.getElementById(window.location.hash.slice(1));
+    // On reload and back/forward the browser restores the visitor's own scroll position
+    const [entry] = performance.getEntriesByType('navigation');
+    const isRestored = entry instanceof PerformanceNavigationTiming && entry.type !== 'navigate';
+    if (!target || isRestored) {
+        enableSmoothScroll();
+        return;
+    }
+
+    const controller = new AbortController();
+    const { signal } = controller;
+    signal.addEventListener('abort', enableSmoothScroll, { once: true });
+    const align = () => {
+        if (!signal.aborted) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    };
+    const settle = () => {
+        document.fonts.ready.then(() => {
+            align();
+            controller.abort();
+        });
+    };
+
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((type) => {
+        window.addEventListener(type, () => controller.abort(), { passive: true, signal });
+    });
+    document.fonts.addEventListener('loadingdone', align, { signal });
+    if (document.readyState === 'complete') settle();
+    else window.addEventListener('load', settle, { once: true, signal });
+}
+
 // Navigation highlighting with RAF throttling and Home top-scroll handler
 export function initNavScroll() {
     document.querySelectorAll('header a[data-path="overview"]').forEach((link) => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
+            // Drop a leftover #section so a copied or reloaded URL opens at the top
+            if (window.location.hash) {
+                window.history.pushState(null, '', window.location.pathname + window.location.search);
+            }
             window.scrollTo({
                 top: 0,
                 behavior: prefersReducedMotion() ? 'instant' : 'smooth',

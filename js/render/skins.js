@@ -76,13 +76,13 @@ function renderFeaturedSkin(skin) {
                 ${slides.map((slide, i) => {
                     const safeSrc = sanitizeUrl(slide.src);
                     return `
-                <button type="button" data-featured-slide data-src="${escapeHtml(safeSrc)}" data-alt="${escapeHtml(rawSlideAlt(skin, slide))}" data-title="${escapeHtml(rawSlideTitle(skin, slide))}" aria-label="Show ${slide.label ? `${escapeHtml(slide.label)} screenshot` : `screenshot ${i + 1}`} of ${name}" aria-pressed="${i === 0}" class="w-[80px] min-h-[44px] sm:min-h-0 sm:w-[72px] shrink-0 rounded-md opacity-60 hover:opacity-100 aria-pressed:opacity-100 aria-pressed:outline aria-pressed:outline-2 aria-pressed:outline-offset-2 aria-pressed:outline-primary transition-opacity cursor-pointer">
+                <button type="button" data-featured-slide data-src="${escapeHtml(safeSrc)}" data-alt="${escapeHtml(rawSlideAlt(skin, slide))}" data-title="${escapeHtml(rawSlideTitle(skin, slide))}" aria-label="Show ${slide.label ? `${escapeHtml(slide.label)} screenshot` : `screenshot ${i + 1}`} of ${name}" aria-pressed="${i === 0}" class="w-[80px] min-h-[44px] sm:min-h-0 sm:w-[72px] min-w-0 rounded-md opacity-60 hover:opacity-100 aria-pressed:opacity-100 aria-pressed:outline aria-pressed:outline-2 aria-pressed:outline-offset-2 aria-pressed:outline-primary transition-opacity cursor-pointer">
                     <img src="${escapeHtml(safeSrc)}" alt="" loading="lazy" decoding="async" class="block w-full aspect-video object-cover" />
                 </button>`;
                 }).join('')}
             </div>` : ''}
             <div class="flex items-center p-4">
-                <a href="${escapeHtml(downloadUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Download ${name}" class="btn-primary w-full">
+                <a href="${escapeHtml(downloadUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Download skin: ${name}" class="btn-primary w-full">
                     <span>Download skin</span>
                     <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
                 </a>

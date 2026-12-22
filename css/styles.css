@@ -194,8 +194,16 @@
 @media (max-height: 560px) {
   .hero { position: relative; }
 }
-/* Fully covered by the page: stop painting it */
+/* Fully covered by the page: stop painting it, but keep the page's only h1 (its text is .sr-only) for screen readers */
 .hero-past .hero { visibility: hidden; }
+.hero-past .hero-wordmark { visibility: visible; }
+.hero-past .wordmark-reveal { visibility: hidden; }
+
+/* Tabbing backwards must not leave the focused control under the fixed header */
+.sheet a,
+.sheet button {
+  scroll-margin-top: 5rem;
+}
 
 .hero-content {
   will-change: transform, opacity;
