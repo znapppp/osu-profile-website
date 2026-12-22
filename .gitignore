@@ -14,7 +14,8 @@ desktop.ini
 # Dependencies & Agent Skills
 node_modules/
 .agents/
-.claude/
+.claude/*
+!.claude/settings.json
 skills-lock.json
 
 # Brainstorm mockups
