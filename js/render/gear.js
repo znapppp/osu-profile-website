@@ -38,6 +38,8 @@ function linkSpecValue(id, url) {
     const el = document.getElementById(id);
     const safeUrl = sanitizeUrl(url);
     if (!el || !safeUrl || !el.firstChild) return;
+    // Next to a large number the arrow lines up with the unit, not with the middle of the digits
+    const isNumeric = Boolean(el.querySelector('.spec-number'));
     const link = document.createElement('a');
     link.href = safeUrl;
     link.target = '_blank';
@@ -47,7 +49,7 @@ function linkSpecValue(id, url) {
     text.className = 'underline underline-offset-4 decoration-outline group-hover:decoration-primary transition-colors';
     text.append(...el.childNodes);
     const icon = document.createElement('span');
-    icon.className = 'material-symbols-outlined text-[16px]';
+    icon.className = `material-symbols-outlined text-[16px]${isNumeric ? ' self-end mb-0.5' : ''}`;
     icon.setAttribute('aria-hidden', 'true');
     icon.textContent = 'arrow_outward';
     link.append(text, icon);

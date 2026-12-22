@@ -108,7 +108,7 @@ export const SITE_CONFIG = {
                     { label: "Target screen", value: "1440x900 on 1080p" },
                     { label: "Key features", value: "Dynamic BG & Video / Custom Dim" }
                 ],
-                previewImg: "",
+                previewImg: "picture/overlay/preview_poster.webp",
                 previewVideo: "picture/overlay/vdo/preview_vdo.mp4"
             }
         ]

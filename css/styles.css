@@ -213,6 +213,11 @@
 .hero-cluster {
   animation: cluster-in 1.2s var(--ease-out) 0.95s backwards;
 }
+/* Follows both sides of the screen, so the crosses stay clear of the wordmark on small and short windows */
+.hero-cluster--corner {
+  width: clamp(224px, min(37.5vw, 60svh), 540px);
+  aspect-ratio: 1;
+}
 @keyframes cluster-in {
   from {
     opacity: 0;
@@ -394,7 +399,8 @@
   padding-top: 2.5rem;
   border-top: 1px solid theme('colors.hairline');
 }
-@media (min-width: 768px) {
+/* Below this the spec cells are too narrow for a driver name, so the screenshot goes under the specs */
+@media (min-width: 1024px) {
   .gear-row {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     gap: 4rem;
@@ -671,6 +677,19 @@
 }
 .lightbox-body {
   transition: transform 0.45s var(--ease-out);
+}
+
+/* On a phone fitting the width would show the screenshot no larger than the page does: show it bigger and let it pan */
+@media (max-width: 639px) {
+  .lightbox-viewport {
+    overflow-x: auto;
+    overscroll-behavior: contain;
+  }
+  .lightbox-viewport img {
+    max-width: none;
+    max-height: 60svh;
+    flex: none;
+  }
 }
 
 #toast {

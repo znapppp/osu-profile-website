@@ -23,6 +23,9 @@ function renderOverlay(item, index) {
             <div class="overlay-frame" data-scroll-zoom>
                 ${safeVideoSrc ? `
                 <video id="overlay-preview-video-${index}" class="video-layer absolute inset-0 w-full h-full object-cover" src="${escapeHtml(safeVideoSrc)}" ${safeImgSrc ? `poster="${escapeHtml(safeImgSrc)}"` : ''} loop muted playsinline preload="none" aria-label="${name} video preview"></video>
+                <button type="button" data-play-video hidden aria-label="Play video: ${name}" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 grid place-items-center rounded-full bg-primary text-obsidian-deep hover:bg-secondary transition-colors cursor-pointer [&[hidden]]:hidden">
+                    <span class="material-symbols-outlined text-[32px]" aria-hidden="true">play_arrow</span>
+                </button>
                 ` : (safeImgSrc ? `
                 <img class="absolute inset-0 w-full h-full object-contain" src="${escapeHtml(safeImgSrc)}" alt="${name} preview" loading="lazy" decoding="async" />
                 ` : `
@@ -54,11 +57,11 @@ function renderOverlay(item, index) {
                     <div class="flex flex-wrap items-center gap-3">
                         ${safeDownloadUrl ? `
                         <a href="${escapeHtml(safeDownloadUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Download Overlay (.zip): ${name}" class="btn-primary">
-                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
                             <span>Download Overlay (.zip)</span>
+                            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
                         </a>` : ''}
                         ${safeVideoPreviewUrl ? `
-                        <a href="${escapeHtml(safeVideoPreviewUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Watch video preview for ${name}" class="btn-secondary">
+                        <a href="${escapeHtml(safeVideoPreviewUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Watch video preview for ${name}" class="btn-secondary sm:min-h-[44px]">
                             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smart_display</span>
                             <span>Video Preview</span>
                             <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_outward</span>
@@ -102,6 +105,14 @@ export function renderOverlays(overlays) {
     if (grid && Array.isArray(overlays.items) && overlays.items.length > 0) {
         grid.innerHTML = overlays.items.map(renderOverlay).join('');
 
+        // Browsers can refuse autoplay (iOS Low Power Mode does): offer a play button over the poster then
+        grid.querySelectorAll('[data-play-video]').forEach((button) => {
+            const video = button.parentElement?.querySelector('video');
+            if (!(button instanceof HTMLElement) || !video) return;
+            button.addEventListener('click', () => { video.play().catch(() => {}); });
+            video.addEventListener('playing', () => { button.hidden = true; });
+        });
+
         // IntersectionObserver for video playback: Play only when visible on screen
         const videos = grid.querySelectorAll('video.video-layer');
         if ('IntersectionObserver' in window && videos.length > 0) {
@@ -112,7 +123,11 @@ export function renderOverlays(overlays) {
                     if (entry.isIntersecting) {
                         const playPromise = v.play();
                         if (playPromise !== undefined) {
-                            playPromise.catch(() => {});
+                            playPromise.catch((error) => {
+                                // Scrolling away mid-load also rejects (AbortError); only a refusal needs the button
+                                const button = v.parentElement?.querySelector('[data-play-video]');
+                                if (error?.name === 'NotAllowedError' && button instanceof HTMLElement) button.hidden = false;
+                            });
                         }
                     } else {
                         v.pause();

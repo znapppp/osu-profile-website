@@ -14,6 +14,7 @@ export function lightboxAttrs(src, title, alt) {
 }
 
 /**
+ * Sits top left: the top right corner of an osu! screenshot holds the score.
  * @param {string} skinName
  * @param {string} src
  * @param {string} title
@@ -22,7 +23,7 @@ export function lightboxAttrs(src, title, alt) {
  */
 export function zoomButton(skinName, src, title, alt) {
     return `
-    <button type="button" ${lightboxAttrs(src, title, alt)} aria-label="View ${escapeHtml(skinName)} screenshot full size" class="absolute top-3 right-3 w-11 h-11 sm:w-9 sm:h-9 grid place-items-center rounded-md bg-obsidian-deep/85 text-primary hover:bg-obsidian-deep transition-colors cursor-zoom-in">
+    <button type="button" ${lightboxAttrs(src, title, alt)} aria-label="View ${escapeHtml(skinName)} screenshot full size" class="absolute top-3 left-3 w-11 h-11 sm:w-9 sm:h-9 grid place-items-center rounded-md bg-obsidian-deep/85 text-primary hover:bg-obsidian-deep transition-colors cursor-zoom-in">
         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">zoom_in</span>
     </button>`;
 }
@@ -57,6 +58,16 @@ export function initLightbox() {
     const modal = dialog;
     const imgEl = lightboxImg;
     const closeButton = closeBtn;
+
+    // On phones the screenshot is larger than the screen (see .lightbox-viewport): start in the middle and say it pans
+    const viewport = document.getElementById('lightbox-viewport');
+    const panHint = modal.querySelector('[data-pan-hint]');
+    imgEl.addEventListener('load', () => {
+        if (!viewport) return;
+        const overflow = viewport.scrollWidth - viewport.clientWidth;
+        viewport.scrollLeft = overflow / 2;
+        if (panHint instanceof HTMLElement) panHint.hidden = overflow <= 1;
+    });
 
     /** @type {Element | null} */
     let previousActiveElement = null;
